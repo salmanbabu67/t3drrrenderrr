@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Product data and page copy live in typed files under `src/data`; components and routes import from there and hold no product facts. Why: the owner edits content without touching components.
+- Contact details come only from `src/data/site.ts`. Why: one place to replace placeholders.
+- Scene images are uploaded as CDN assets with a wide and a mobile crop; both versions of a Regular/3-D pair use the same crop box. Why: the comparison slider must stay pixel-aligned.
+- Contact enquiries go through `src/lib/enquiry.functions.ts`: stored in `enquiries`, file in the private `enquiry-files` bucket, then `notifyOwner`. Why: no enquiry may exist only in the browser.

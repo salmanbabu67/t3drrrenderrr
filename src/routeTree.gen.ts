@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ConfiguratorRouteImport } from './routes/configurator'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FinishesRouteImport } from './routes/finishes'
+import { Route as FlexRouteImport } from './routes/flex'
+import { Route as ForProfessionalsRouteImport } from './routes/for-professionals'
+import { Route as PanelsRouteImport } from './routes/panels'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguratorRoute = ConfiguratorRouteImport.update({
+  id: '/configurator',
+  path: '/configurator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinishesRoute = FinishesRouteImport.update({
+  id: '/finishes',
+  path: '/finishes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlexRoute = FlexRouteImport.update({
+  id: '/flex',
+  path: '/flex',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForProfessionalsRoute = ForProfessionalsRouteImport.update({
+  id: '/for-professionals',
+  path: '/for-professionals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelsRoute = PanelsRouteImport.update({
+  id: '/panels',
+  path: '/panels',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/configurator': typeof ConfiguratorRoute
+  '/contact': typeof ContactRoute
+  '/finishes': typeof FinishesRoute
+  '/flex': typeof FlexRoute
+  '/for-professionals': typeof ForProfessionalsRoute
+  '/panels': typeof PanelsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/configurator': typeof ConfiguratorRoute
+  '/contact': typeof ContactRoute
+  '/finishes': typeof FinishesRoute
+  '/flex': typeof FlexRoute
+  '/for-professionals': typeof ForProfessionalsRoute
+  '/panels': typeof PanelsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/configurator': typeof ConfiguratorRoute
+  '/contact': typeof ContactRoute
+  '/finishes': typeof FinishesRoute
+  '/flex': typeof FlexRoute
+  '/for-professionals': typeof ForProfessionalsRoute
+  '/panels': typeof PanelsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/configurator'
+    | '/contact'
+    | '/finishes'
+    | '/flex'
+    | '/for-professionals'
+    | '/panels'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/configurator'
+    | '/contact'
+    | '/finishes'
+    | '/flex'
+    | '/for-professionals'
+    | '/panels'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/configurator'
+    | '/contact'
+    | '/finishes'
+    | '/flex'
+    | '/for-professionals'
+    | '/panels'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ConfiguratorRoute: typeof ConfiguratorRoute
+  ContactRoute: typeof ContactRoute
+  FinishesRoute: typeof FinishesRoute
+  FlexRoute: typeof FlexRoute
+  ForProfessionalsRoute: typeof ForProfessionalsRoute
+  PanelsRoute: typeof PanelsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configurator': {
+      id: '/configurator'
+      path: '/configurator'
+      fullPath: '/configurator'
+      preLoaderRoute: typeof ConfiguratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finishes': {
+      id: '/finishes'
+      path: '/finishes'
+      fullPath: '/finishes'
+      preLoaderRoute: typeof FinishesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flex': {
+      id: '/flex'
+      path: '/flex'
+      fullPath: '/flex'
+      preLoaderRoute: typeof FlexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-professionals': {
+      id: '/for-professionals'
+      path: '/for-professionals'
+      fullPath: '/for-professionals'
+      preLoaderRoute: typeof ForProfessionalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panels': {
+      id: '/panels'
+      path: '/panels'
+      fullPath: '/panels'
+      preLoaderRoute: typeof PanelsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ConfiguratorRoute: ConfiguratorRoute,
+  ContactRoute: ContactRoute,
+  FinishesRoute: FinishesRoute,
+  FlexRoute: FlexRoute,
+  ForProfessionalsRoute: ForProfessionalsRoute,
+  PanelsRoute: PanelsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
