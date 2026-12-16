@@ -1,11 +1,23 @@
 // Panel formats and profiles. All dimensions are in millimetres.
 
+export interface PanelModel {
+  id: number;
+  name: string;
+  /** False until its drawing is supplied; unavailable models cannot be chosen in the configurator. */
+  available: boolean;
+}
+
+const drawn = (id: number): PanelModel => ({ id, name: `Model ${id}`, available: true });
+const awaitingDrawing = (id: number): PanelModel => ({ id, name: `Model ${id}`, available: false });
+
 export interface PanelFormat {
   id: string;
   name: string;
   widthMm: number;
   heightMm: number;
   models: number;
+  /** One entry per model. Only models with a drawing are available. */
+  modelList: readonly PanelModel[];
   /** Outline as [x, y] points in mm, measured from the top-left corner. */
   outline: readonly (readonly [number, number])[];
   /** Short dimension line shown under the drawing. */
@@ -20,6 +32,7 @@ export const panelFormats: readonly PanelFormat[] = [
     widthMm: 185,
     heightMm: 383,
     models: 1,
+    modelList: [drawn(1)],
     outline: [
       [0, 0],
       [185, 0],
@@ -34,6 +47,7 @@ export const panelFormats: readonly PanelFormat[] = [
     widthMm: 375,
     heightMm: 558,
     models: 1,
+    modelList: [drawn(1)],
     outline: [
       [187, 0],
       [375, 0],
@@ -49,6 +63,7 @@ export const panelFormats: readonly PanelFormat[] = [
     widthMm: 461,
     heightMm: 577,
     models: 3,
+    modelList: [drawn(1), awaitingDrawing(2), awaitingDrawing(3)],
     outline: [
       [0, 0],
       [461, 0],
@@ -63,6 +78,7 @@ export const panelFormats: readonly PanelFormat[] = [
     widthMm: 576,
     heightMm: 576,
     models: 3,
+    modelList: [drawn(1), awaitingDrawing(2), awaitingDrawing(3)],
     outline: [
       [0, 0],
       [576, 0],
@@ -78,6 +94,9 @@ export interface PanelProfile {
   name: string;
   thicknessMm: number;
   description: string;
+  /** Drawing assumptions for the 3D view: rounding of the edge, and how far the face domes above it. */
+  edgeRadiusMm: number;
+  domeMm: number;
 }
 
 export const panelProfiles: readonly PanelProfile[] = [
@@ -86,12 +105,16 @@ export const panelProfiles: readonly PanelProfile[] = [
     name: "Regular",
     thicknessMm: 8,
     description: "Flat. Shows the natural grain of the leather.",
+    edgeRadiusMm: 1.5,
+    domeMm: 0,
   },
   {
     id: "3d",
     name: "3-D",
     thicknessMm: 21,
     description: "Cushioned relief.",
+    edgeRadiusMm: 10,
+    domeMm: 6,
   },
 ];
 

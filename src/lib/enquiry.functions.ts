@@ -20,6 +20,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       phone: text("phone"),
       projectLocation: text("projectLocation"),
       message: text("message"),
+      configuration: text("configuration"),
     });
     const upload = input.get("file");
     const file = upload instanceof File && upload.size > 0 ? upload : null;
@@ -61,6 +62,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       phone: orNull(fields.phone),
       project_location: orNull(fields.projectLocation),
       message: fields.message,
+      configuration: orNull(fields.configuration),
       file_path: filePath,
       file_name: filePath && file ? file.name.slice(0, 200) : null,
     });
@@ -80,6 +82,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       `File: ${filePath && file ? `${file.name} (saved with the enquiry)` : "none"}`,
       "",
       fields.message,
+      ...(fields.configuration ? ["", "Wall design from the configurator:", fields.configuration] : []),
     ];
     const result = await notifyOwner(
       { subject: "New GHISARA website enquiry", text: lines.join("\n"), replyTo: fields.email },

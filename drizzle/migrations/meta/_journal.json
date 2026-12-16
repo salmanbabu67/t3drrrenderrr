@@ -8,6 +8,13 @@
       "when": 1797455080570,
       "tag": "0000_create_enquiries",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797455818043,
+      "tag": "0001_add_enquiry_configuration",
+      "breakpoints": true
     }
   ]
 }

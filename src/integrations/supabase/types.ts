@@ -17,6 +17,7 @@ export type Database = {
       enquiries: {
         Row: {
           company: string | null
+          configuration: string | null
           created_at: string
           email: string
           file_name: string | null
@@ -31,6 +32,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           company?: string | null
+          configuration?: string | null
           created_at?: string
           email: string
           file_name?: string | null
@@ -44,6 +46,7 @@ export type Database = {
         }
         Update: {
           company?: string | null
+          configuration?: string | null
           created_at?: string
           email?: string
           file_name?: string | null

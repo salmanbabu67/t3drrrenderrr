@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
@@ -10,11 +10,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { configuratorCopy } from "@/data/configurator";
+import { configToSearch, parseDesign } from "@/lib/configurator/config";
+import { summaryLines, summaryText } from "@/lib/configurator/summary";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import { enquirySchema, FILE_ACCEPT, fileError } from "@/lib/enquiry.schema";
 import { pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  // `design` carries a wall design over from the configurator.
+  validateSearch: (search: Record<string, unknown>): { design?: string } => {
+    const design = search["design"];
+    return typeof design === "string" && design.length > 0 && design.length <= 1000 ? { design } : {};
+  },
   head: () => ({
     meta: pageMeta(
       "Contact GHISARA — Request a quotation",
@@ -37,6 +45,10 @@ const fields = [
 
 function ContactPage() {
   const send = useServerFn(submitEnquiry);
+  const { design } = Route.useSearch();
+  const router = useRouter();
+  const designConfig = design ? parseDesign(design) : null;
+  const designLines = designConfig ? summaryLines(designConfig) : [];
   const [errors, setErrors] = useState<Errors>({});
   const mutation = useMutation({ mutationFn: (formData: FormData) => send({ data: formData }) });
   const result = mutation.data;
@@ -59,6 +71,12 @@ function ContactPage() {
       if (problem) next["file"] = problem;
     } else {
       formData.delete("file");
+    }
+    if (designConfig) {
+      const link =
+        window.location.origin +
+        router.buildLocation({ to: "/configurator", search: configToSearch(designConfig) }).href;
+      formData.set("configuration", `${summaryText(designLines)}\nDesign link: ${link}`);
     }
     setErrors(next);
     if (Object.keys(next).length > 0) return;
@@ -102,6 +120,28 @@ function ContactPage() {
             noValidate
             className="grid gap-6 sm:grid-cols-2"
           >
+            {designConfig ? (
+              <div className="border bg-stone p-5 sm:col-span-2">
+                <h2 className="text-lg font-light tracking-tight">{configuratorCopy.contactTitle}</h2>
+                <dl className="mt-3 grid gap-1.5 text-sm">
+                  {designLines.map((line) => (
+                    <div key={line.label} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4">
+                      <dt className="text-muted-foreground">{line.label}</dt>
+                      <dd>{line.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="accent-serif mt-3 text-sm text-muted-foreground">{configuratorCopy.disclaimer}</p>
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  <Link to="/configurator" search={configToSearch(designConfig)} className="underline underline-offset-4">
+                    {configuratorCopy.contactEdit}
+                  </Link>
+                  <Link to="/contact" search={{}} resetScroll={false} className="underline underline-offset-4">
+                    {configuratorCopy.contactRemove}
+                  </Link>
+                </div>
+              </div>
+            ) : null}
             {fields.map((field) => (
               <div key={field.name} className="grid content-start gap-2">
                 <Label htmlFor={field.name}>

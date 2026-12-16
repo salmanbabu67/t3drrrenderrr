@@ -9,6 +9,8 @@ export const enquirySchema = z.object({
   phone: z.string().trim().max(40),
   projectLocation: z.string().trim().max(200),
   message: z.string().trim().min(1, "Please tell us about your project").max(5000),
+  /** Wall design summary carried over from the configurator; empty for a plain enquiry. */
+  configuration: z.string().trim().max(4000).default(""),
 });
 
 export type EnquiryFields = z.infer<typeof enquirySchema>;
