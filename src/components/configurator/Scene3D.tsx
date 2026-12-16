@@ -453,7 +453,7 @@ function subjectFor(config: WallConfig): Subject {
       elMax: 0.7,
       presets: {
         front: { az: 0, el: 0, fit: 1 },
-        angle: { az: 0.58, el: 0.1, fit: 1.2 },
+        angle: { az: 0.58, el: 0.1, fit: 1.3 },
         close: { az: 0.7, el: 0.1, dist: 1.25, target: [-Math.min(W * 0.15, 0.6), Math.min(1.35, H * 0.55), 0] },
       },
     };

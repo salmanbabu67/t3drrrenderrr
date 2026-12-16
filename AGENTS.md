@@ -35,3 +35,4 @@ use the editor.
 - Contact details come only from `src/data/site.ts`. Why: one place to replace placeholders.
 - Scene images are uploaded as CDN assets with a wide and a mobile crop; both versions of a Regular/3-D pair use the same crop box. Why: the comparison slider must stay pixel-aligned.
 - Contact enquiries go through `src/lib/enquiry.functions.ts`: stored in `enquiries`, file in the private `enquiry-files` bucket, then `notifyOwner`. Why: no enquiry may exist only in the browser.
+- Configurator: choices are URL search params on `/configurator`; the rules (layout, counts, validation, summary) are pure TypeScript in `src/lib/configurator`; three.js lives only in `src/components/configurator/Scene3D.tsx`, loaded with `React.lazy` behind `ClientOnly`, with `FlatView` as the no-WebGL fallback. Why: the rules stay testable and other pages never download the 3D code.
